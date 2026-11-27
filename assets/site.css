@@ -199,6 +199,8 @@ h1,h2,h3{ font-weight:800; line-height:1.12; letter-spacing:-0.01em; margin:0; c
   margin:0.5rem 0 1rem;
 }
 .plate p{ margin:0; }
+/* Two or more games stack in the one section. */
+.plate + .plate{ margin-top:clamp(1.5rem, 3vw, 2rem); }
 
 /* The games plate carries a screenshot alongside the copy on anything wide
    enough for two columns. Padding is floored at 2rem so the corner bracket,
