@@ -494,3 +494,7 @@ h1,h2,h3{ font-weight:800; line-height:1.12; letter-spacing:-0.01em; margin:0; c
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
 }
+
+/* Cairnwalker's title art is a 760px-wide logo, not a full-bleed scene:
+   cap it at native width so it is never upscaled. */
+.hero-logo img{ max-width:760px; margin:0 auto; }
