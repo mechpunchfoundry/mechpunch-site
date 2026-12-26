@@ -59,7 +59,7 @@ const portrait = () => innerWidth < innerHeight * .8;
 function camUpdate(dt) {
   const asp = innerWidth / innerHeight, c = g.st.cam, want = V(), look = V(); let fov = portrait() ? 50 : 36, k = 5, ap = .11, cut = false;
   if (cam.cine) {
-    const s = cam.cine, A = s.A, D = s.D; s.t += dt; k = 3.4; const mid = A.pos.clone().lerp(D.pos, D.dead ? .45 : .5); mid.x += (A.push.x + D.push.x) / 2; const size = (A.s + D.s) / 2, kill = g.dir.ctx?.kill;
+    const s = cam.cine, A = s.A, D = s.D; s.t += dt; k = 3.4; const off = D.pos.clone().sub(A.pos); off.x += D.push.x; off.y = 0; if (off.length() > 1.9) off.setLength(1.9); /* a victim thrown off the board does not drag the camera along */ const mid = A.pos.clone().addScaledVector(off, D.dead ? .45 : .5); mid.x += A.push.x / 2; const size = (A.s + D.s) / 2, kill = g.dir.ctx?.kill;
     s.zoom += ((kill ? .8 : 1) - s.zoom) * Math.min(1, dt * 5); const az = s.az + Math.sin(s.t * .33 + .4) * .5 * s.dirn, el = .24 + .1 * Math.sin(s.t * .21 + 1), gap = Math.min(A.pos.distanceTo(D.pos), 2.4);
     fov = portrait() ? 46 : 34; const dist = (2.05 + gap * .7) * size * s.zoom * Math.max(1, 1.05 / Math.min(asp, 1.05)) ** .8 * (portrait() ? .94 : 1.05);
     look.set(mid.x, .56 * size, mid.z); want.set(mid.x + Math.sin(az) * Math.cos(el) * dist, look.y + Math.sin(el) * dist, mid.z + Math.cos(az) * Math.cos(el) * dist); ap = .6; s.mid = mid;

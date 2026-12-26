@@ -22,6 +22,9 @@ export class Sfx {
   step(v = .5) { this.noise(.05, 700 + Math.random() * 300, 1.2, .13 * v, 'lowpass', 200); this.tone(1900 + Math.random() * 700, .04, .012 * v, 'triangle'); }
   steam(v = 1) { this.noise(.7, 5200, .5, .22 * v, 'highpass', 2500, .6, .03); }
   holy(v = 1) { [523, 659, 784, 1046].forEach(f => this.tone(f, 1.1, .055 * v, 'sine', 0, .05)); }
+  bang(v = 1) { this.noise(.05, 3000, .5, .8 * v, 'highpass'); this.noise(.45, 900, .5, .8 * v, 'lowpass', 90); this.tone(120, .3, .7 * v, 'sine', 32); }
+  wind(v = 1) { this.noise(.9, 500, 1.4, .3 * v, 'bandpass', 1500, .7, .15); }
+  chime(v = 1) { [1240, 1865, 2480, 3110].forEach((f, i) => this.tone(f * (.97 + Math.random() * .06), .8, .045 * v / (1 + i * .3), 'sine', 0, .01)); }
   crumble(v = 1) { for (let i = 0; i < 9; i++) setTimeout(() => { this.noise(.06, 500 + Math.random() * 2500, 2, .2 * v); this.tone(500 + Math.random() * 1700, .14, .035 * v, 'triangle'); }, i * 45 + Math.random() * 50); }
   place() { this.tone(210, .09, .3, 'sine', 110); this.noise(.05, 1100, 1, .18, 'lowpass'); }
   tick() { this.noise(.02, 3200, 4, .16); }
