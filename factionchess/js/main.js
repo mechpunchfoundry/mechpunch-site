@@ -115,7 +115,7 @@ function refresh() {
   g.over = s && s !== 'check' ? s : ''; $('undo').disabled = !g.sans.length || (g.sans.length < 2 && g.me < 0 && cfg.opp !== 'Friend');
   const who = names(c.turn), same = cfg.f[0] === cfg.f[1] ? (c.turn > 0 ? 'White' : 'Black') : who;
   status(g.over ? (s === 'checkmate' ? 'Checkmate' : s[0].toUpperCase() + s.slice(1)) : (s ? 'Check. ' : '') + (cfg.opp === 'Friend' ? same + ' to move' : human(c.turn) ? 'Your move' : same + ' considering'));
-  store('fc_game', { moves: c.hist.map(h => uci(h[0])), cfg, over: g.over });
+  store('fc_game', { moves: c.hist.map(h => uci(h[0])), cfg, me: g.me, over: g.over });
 }
 function marks() {
   const L = [], h = g.chess.hist, last = h.length && h[h.length - 1][0], add = (s, kind, color) => { const [x, z] = sqPos(s); L.push({ x, z, kind, color }); };
@@ -190,7 +190,7 @@ function ui() {
   $('engine').innerHTML = g.engines.map(e => `<option value="${e.id}"></option>`).join(''); [...$('engine').options].forEach((o, i) => o.textContent = g.engines[i].name); if (!g.engines.some(e => e.id === cfg.engine)) cfg.engine = g.engines[0].id; $('engine').value = cfg.engine; $('engine').onchange = e => { cfg.engine = e.target.value; store('fc_cfg', cfg); }; $('engrow').hidden = g.engines.length < 2;
   for (const [id, v] of [['gaf', cfg.f[0]], ['gdf', cfg.f[1]]]) { $(id).innerHTML = opts; $(id).value = v; $(id).onchange = gnum; } for (const [id, v] of [['gap', 'K'], ['gdp', 'N']]) { $(id).innerHTML = P; $(id).value = v; $(id).onchange = gnum; }
   const on = (id, f) => $(id).onclick = () => { g.sfx.start(); g.sfx.tick(); f(); };
-  on('start', () => { g.meSaved = 0; start(); }); on('gal', gallery); on('resume', () => { try { const s = JSON.parse(localStorage.fc_game); Object.assign(cfg, s.cfg); g.meSaved = s.cfg.side === 'Black' ? -1 : 1; start(s.moves); g.meSaved = 0; } catch { start(); } });
+  on('start', () => { g.meSaved = 0; start(); }); on('gal', gallery); on('resume', () => { try { const s = JSON.parse(localStorage.fc_game); Object.assign(cfg, s.cfg); g.meSaved = s.me || (s.cfg.side === 'Black' ? -1 : 1); start(s.moves); g.meSaved = 0; } catch { start(); } });
   on('undo', undo); on('menu', title); on('cam', () => { cam.top = !cam.top; view(); }); on('gplay', galPlay); on('gback', title); on('gnext', () => { const i = (gnum() + 1) % 72; gx.ver = i % 2; $('gver' + gx.ver).checked = true; $('gap').value = 'PNBRQK'[i / 12 | 0]; $('gdp').value = 'PNBRQK'[(i % 12) >> 1]; galPlay(); });
   $('snd').onclick = () => { g.sfx.start(); g.sfx.toggle(!g.sfx.on); $('snd').textContent = 'Sound ' + (g.sfx.on ? 'on' : 'off'); }; $('skip').onclick = () => { g.clock.fast = 9; g.sfx.quiet = true; };
   on('again', () => { $('over').close(); start(); }); on('look', () => $('over').close()); on('tomenu', () => { $('over').close(); title(); });
