@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Faction Chess</title>
+<meta name="description" content="3D chess where every capture is a fight.">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1714">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230c1714'/%3E%3Cpath d='M9 7h3v3h3V7h3v3h3V7h3v7l-3 3v5l3 3H9l3-3v-5l-3-3z' fill='%23f3ead6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Chess board. Arrow keys move the cursor, Enter selects."></canvas>
+<div id="bars" aria-hidden="true"></div>
+<div id="load"><h1>Faction Chess</h1><p id="loadmsg">Lighting the candles</p><div><i id="loadbar"></i></div></div>
+
+<main id="title" hidden>
+  <h1>Faction Chess</h1>
+  <p>Every capture is settled by the sword.</p>
+  <div class="sides"><section id="side0"></section><button id="swap" aria-label="Swap factions" title="Swap factions">⇄</button><section id="side1"></section></div>
+  <fieldset id="opp"><legend>Opponent</legend></fieldset>
+  <fieldset id="col"><legend>You play</legend></fieldset>
+  <fieldset id="fig"><legend>Fights</legend></fieldset>
+  <label id="engrow" hidden>Engine <select id="engine"></select></label>
+  <div class="go"><button id="start" class="main">Begin</button><button id="resume" hidden>Resume game</button><button id="gal">Fight gallery</button></div>
+</main>
+
+<div id="hud" hidden>
+  <div id="status" role="status" aria-live="polite"></div>
+  <ol id="moves" aria-label="Moves"></ol>
+  <nav><button id="undo">Undo</button><button id="cam">Top view</button><button id="snd">Sound on</button><button id="menu">Menu</button></nav>
+</div>
+
+<div id="gallery" hidden>
+  <div class="row"><label>Attacker <select id="gaf"></select></label><label class="nolab"><span>Attacking piece</span><select id="gap"></select></label></div>
+  <div class="row"><label>Defender <select id="gdf"></select></label><label class="nolab"><span>Defending piece</span><select id="gdp"></select></label></div>
+  <fieldset id="gver"><legend>Version</legend></fieldset>
+  <div class="go"><button id="gplay" class="main">Fight</button><button id="gnext">Next</button><button id="gback">Back</button></div>
+  <p id="gnum"></p>
+</div>
+
+<button id="skip" hidden>Skip</button>
+<dialog id="promo"><h2>Promote to</h2><div></div></dialog>
+<dialog id="over"><h2 id="overh"></h2><p id="overp"></p><div class="go"><button class="main" id="again">Play again</button><button id="look">View board</button><button id="tomenu">Menu</button></div></dialog>
+<div id="toast" role="alert"></div>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
